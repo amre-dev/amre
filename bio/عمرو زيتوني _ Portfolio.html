@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08070b">
+<meta name="description" content="عمرو زيتوني — صانع تجارب رقمية حديثة ومطوّر مهتم بالتصميم والتقنية.">
+<meta property="og:title" content="عمرو زيتوني | Portfolio">
+<meta property="og:description" content="صانع تجارب رقمية حديثة.">
+<meta property="og:type" content="website">
+<title>عمرو زيتوني | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --purple:#7650ef;
+  --purple2:#9d7eff;
+  --purple-glow:rgba(118,80,239,.22);
+  --bg:#07070a;
+  --panel:rgba(16,15,21,.68);
+  --line:rgba(255,255,255,.08);
+  --line-highlight:rgba(255,255,255,.15);
+  --muted:#a6a2b0;
+  --white:#f7f5fa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 50% -8%, rgba(124,82,245,.20), transparent 48%),
+    radial-gradient(circle at 85% 35%, rgba(88,52,190,.09), transparent 40%),
+    radial-gradient(circle at 15% 75%, rgba(118,80,239,.08), transparent 45%),
+    linear-gradient(180deg,#09080d 0%, #050507 100%);
+  color:var(--white);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* شبكة خلفية هندسية ناعمة */
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.14;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(ellipse at 50% 30%, black 20%, transparent 85%);
+}
+
+/* ملمس حبيبي سينمائي ناعم */
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+#particles{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55}
+
+.page{
+  position:relative;
+  z-index:2;
+  width:min(100%,480px);
+  min-height:100vh;
+  margin:auto;
+  padding:28px 25px 34px;
+}
+
+/* شريط علوي أنيق يجمع زر اللغة وحالة التوفر */
+.top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:36px;
+}
+
+.lang{
+  border:1px solid rgba(145,111,255,.25);
+  background:rgba(118,80,239,.08);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:#d4c8ff;
+  border-radius:30px;
+  padding:8px 16px;
+  font:700 12px 'DM Sans','Cairo',sans-serif;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  transition:all .3s cubic-bezier(.2,.8,.2,1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.lang:hover{
+  background:rgba(118,80,239,.18);
+  border-color:rgba(157,126,255,.55);
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(118,80,239,.18), inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+.status-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 14px;
+  border-radius:30px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  font-size:11.5px;
+  font-weight:700;
+  color:#c8c4d1;
+  backdrop-filter:blur(8px);
+}
+.status-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#34d399;
+  box-shadow:0 0 10px rgba(52,211,153,.7);
+  animation:pulseDot 2.4s infinite ease-in-out;
+}
+@keyframes pulseDot{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.45;transform:scale(.85)}
+}
+
+/* المقدمة والاسم */
+.intro{text-align:start;animation:rise .8s .08s both}
+.name{
+  font-family:'Aref Ruqaa',serif;
+  font-size:clamp(50px,14.5vw,70px);
+  font-weight:700;
+  line-height:1.15;
+  margin:0 0 18px;
+  letter-spacing:-0.5px;
+  background:linear-gradient(180deg, #ffffff 30%, #cfc6eb 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 8px 28px rgba(118,80,239,.22));
+}
+html[dir="ltr"] .name{
+  font-family:'DM Sans',sans-serif;
+  letter-spacing:-1.5px;
+  line-height:1.05;
+}
+
+.bio{
+  font-size:14.5px;
+  line-height:2.05;
+  color:#d2ceda;
+  border-inline-start:2.5px solid var(--purple2);
+  padding-inline-start:15px;
+  margin:0 0 30px;
+  background:linear-gradient(90deg, rgba(118,80,239,.06), transparent 80%);
+  padding-block:6px;
+  border-radius:0 12px 12px 0;
+}
+html[dir="ltr"] .bio{
+  border-radius:12px 0 0 12px;
+}
+
+/* إطار الصورة الشخصية الفاخر */
+.portrait-wrap{
+  width:88%;
+  margin:0 auto 32px;
+  position:relative;
+  animation:rise .85s .2s both;
+  padding:6px;
+  border-radius:30px;
+  background:linear-gradient(145deg, rgba(157,126,255,.32), rgba(255,255,255,.04) 50%, rgba(118,80,239,.22));
+  box-shadow:
+    0 24px 50px -12px rgba(0,0,0,.65),
+    0 0 40px rgba(118,80,239,.14);
+}
+.portrait-inner{
+  position:relative;
+  border-radius:25px;
+  overflow:hidden;
+  background:#150c21;
+}
+.portrait-inner:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:25px;
+  box-shadow:inset 0 -55px 70px rgba(7,7,10,.45), inset 0 1px 1px rgba(255,255,255,.2);
+  pointer-events:none;
+}
+.portrait{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.portrait-wrap:hover .portrait{
+  transform:scale(1.03);
+}
+
+/* عناوين الأقسام */
+.section-label{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#b6a4ff;
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.4px;
+  margin:36px 0 16px;
+}
+.section-label:after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:linear-gradient(90deg, rgba(145,111,255,.45), transparent);
+}
+
+/* الأزرار - الحفاظ التام على التصميم الأنيق الأصلي مع لمسة فخامة ولمعة انسيابية */
+.buttons{display:grid;gap:11px}
+.action{
+  position:relative;
+  min-height:59px;
+  border:1px solid var(--line);
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(255,255,255,.048),rgba(255,255,255,.016));
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:13px 17px;
+  color:#f4f2f7;
+  font-family:'Cairo',sans-serif;
+  font-size:15px;
+  font-weight:800;
+  text-decoration:none;
+  cursor:pointer;
+  overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s, background .28s, box-shadow .28s;
+}
+.action:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:70%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.09), transparent);
+  transform:skewX(-22deg);
+  transition:left .65s ease;
+  pointer-events:none;
+}
+.action:hover:before{
+  left:160%;
+}
+.action i{
+  font-size:19px;
+  color:#aba6b5;
+  transition:color .28s, transform .28s;
+}
+.action:hover{
+  transform:translateY(-3px);
+  border-color:rgba(157,126,255,.42);
+  background:linear-gradient(145deg,rgba(118,80,239,.13),rgba(255,255,255,.028));
+  box-shadow:0 12px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.action:hover i{
+  color:#cbbdff;
+  transform:scale(1.08);
+}
+.action.primary{
+  background:linear-gradient(110deg,#6e45e6,#895bf9);
+  border-color:rgba(255,255,255,.16);
+  box-shadow:0 10px 26px rgba(112,72,232,.28), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.action.primary i{color:#fff}
+.action.primary:hover{
+  background:linear-gradient(110deg,#7d55f3,#986eff);
+  box-shadow:0 14px 32px rgba(112,72,232,.4), inset 0 1px 0 rgba(255,255,255,.32);
+}
+.social .action{min-height:56px}
+
+/* إضاءة تتبع المؤشر على الأزرار والبطاقات */
+.action, .work-card{
+  --mx:50%;
+  --my:50%;
+}
+.action:after, .work-card:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(240px circle at var(--mx) var(--my), rgba(167,138,255,.14), transparent 70%);
+  opacity:0;
+  transition:opacity .35s ease;
+  pointer-events:none;
+}
+.action:hover:after, .work-card:hover:after{opacity:1}
+
+/* زر نسخ البريد المصغر داخل زر الإيميل */
+.copy-pill{
+  position:absolute;
+  inset-inline-end:12px;
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.04);
+  color:#c5bdd6;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  cursor:pointer;
+  z-index:2;
+  transition:all .25s ease;
+}
+.copy-pill:hover{
+  background:rgba(118,80,239,.25);
+  border-color:rgba(157,126,255,.5);
+  color:#fff;
+  transform:scale(1.06);
+}
+
+/* بطاقات الأعمال الفاخرة */
+.work-list{display:grid;gap:13px}
+.work-card{
+  position:relative;
+  min-height:104px;
+  padding:17px 18px;
+  border:1px solid var(--line);
+  border-radius:21px;
+  background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  gap:15px;
+  text-decoration:none;
+  overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  transition:all .3s cubic-bezier(.2,.8,.2,1);
+}
+.work-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(157,126,255,.42);
+  background:linear-gradient(145deg,rgba(118,80,239,.09),rgba(255,255,255,.02));
+  box-shadow:0 14px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.work-icon{
+  width:58px;
+  height:58px;
+  flex:none;
+  border:1px solid rgba(157,126,255,.26);
+  border-radius:18px;
+  background:linear-gradient(145deg, rgba(118,80,239,.18), rgba(118,80,239,.06));
+  display:grid;
+  place-items:center;
+  color:#b69eff;
+  font-size:20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .3s, background .3s, color .3s;
+}
+.work-card:hover .work-icon{
+  transform:scale(1.05);
+  background:linear-gradient(145deg, rgba(118,80,239,.28), rgba(118,80,239,.12));
+  color:#dfd4ff;
+}
+.work-info{flex:1;min-width:0}
+.work-info h3{
+  font-size:14.5px;
+  line-height:1.65;
+  margin:0 0 6px;
+  font-weight:800;
+  color:#f2eff7;
+}
+.work-info span{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11.5px;
+  font-weight:700;
+  color:#b29eff;
+}
+.work-arrow{
+  color:#797485;
+  font-size:13px;
+  transition:transform .3s, color .3s;
+}
+html[dir="rtl"] .work-arrow{transform:rotate(180deg)}
+.work-card:hover .work-arrow{
+  color:#cbbdff;
+  transform:translateX(4px);
+}
+html[dir="rtl"] .work-card:hover .work-arrow{
+  transform:rotate(180deg) translateX(4px);
+}
+
+/* التذييل */
+footer{
+  margin-top:46px;
+  padding:24px 0 8px;
+  border-top:1px solid rgba(255,255,255,.06);
+  text-align:center;
+  color:#7a7684;
+  font-size:12px;
+  letter-spacing:.2px;
+}
+footer strong{color:#b6b0c2;font-weight:700}
+
+/* شاشة الدخول السينمائية */
+#intro-screen{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:radial-gradient(circle at center, #130c1f 0%, #07050a 100%);
+  display:grid;
+  place-items:center;
+  transition:opacity .6s ease,visibility .6s ease;
+}
+#intro-screen.hide{opacity:0;visibility:hidden}
+.intro-center{display:flex;flex-direction:column;align-items:center;gap:14px}
+.intro-mark{
+  width:68px;
+  height:68px;
+  border:1px solid rgba(157,126,255,.45);
+  border-radius:22px;
+  display:grid;
+  place-items:center;
+  color:#ded4ff;
+  background:linear-gradient(145deg, rgba(118,80,239,.2), rgba(118,80,239,.06));
+  font:800 31px 'DM Sans',sans-serif;
+  box-shadow:0 0 55px rgba(118,80,239,.22), inset 0 1px 0 rgba(255,255,255,.2);
+  animation:markIn .75s cubic-bezier(.2,.8,.2,1) both;
+}
+.intro-title{
+  font-family:'Aref Ruqaa',serif;
+  font-size:28px;
+  color:#f5efff;
+  opacity:0;
+  transform:translateY(8px);
+  animation:titleIn .5s .25s forwards;
+}
+.intro-line{
+  height:2px;
+  width:0;
+  background:linear-gradient(90deg, transparent, #8b66ff, #d5c8ff, transparent);
+  border-radius:9px;
+  animation:lineIn .85s .3s ease forwards;
+}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes markIn{from{opacity:0;transform:scale(.78) rotate(-6deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes titleIn{to{opacity:1;transform:translateY(0)}}
+@keyframes lineIn{to{width:110px}}
+
+html[dir="ltr"] .intro{text-align:left}
+html[dir="rtl"] .intro{text-align:right}
+html[dir="ltr"] .work-info{text-align:left}
+html[dir="rtl"] .work-info{text-align:right}
+
+/* إطار البطاقة الفاخر على الشاشات المتوسطة والكبيرة */
+@media(min-width:700px){
+  body{padding:36px 0}
+  .page{
+    border:1px solid rgba(255,255,255,.075);
+    border-radius:32px;
+    background:var(--panel);
+    backdrop-filter:blur(24px);
+    -webkit-backdrop-filter:blur(24px);
+    box-shadow:
+      0 30px 100px rgba(0,0,0,.55),
+      0 0 60px rgba(118,80,239,.07),
+      inset 0 1px 0 rgba(255,255,255,.09);
+    padding:32px 34px 36px;
+  }
+  .portrait-wrap{width:84%}
+}
+
+@media(max-width:380px){
+  .page{padding-inline:18px}
+  .name{font-size:50px}
+  .bio{font-size:13.5px}
+  .action{font-size:14px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+/* إشعار النسخ والحفظ الأنيق (Toast) */
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  z-index:50;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 20px;
+  border-radius:30px;
+  background:rgba(20,18,28,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(157,126,255,.35);
+  color:#f4f1fa;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:0 16px 40px rgba(0,0,0,.55), 0 0 25px rgba(118,80,239,.2);
+  opacity:0;
+  visibility:hidden;
+  transition:all .35s cubic-bezier(.2,.8,.2,1);
+  white-space:nowrap;
+}
+.toast.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(-50%) translateY(0);
+}
+.toast i{color:#34d399;font-size:15px}
+
+/* نافذة معاينة المشاريع الزجاجية (Modal) */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:rgba(5,4,8,.76);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  display:grid;
+  place-items:center;
+  padding:20px;
+  opacity:0;
+  visibility:hidden;
+  transition:all .3s ease;
+}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.modal-card{
+  width:min(100%,420px);
+  border-radius:28px;
+  background:linear-gradient(160deg, rgba(24,21,34,.95), rgba(13,12,18,.98));
+  border:1px solid rgba(157,126,255,.28);
+  padding:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12);
+  transform:scale(.94) translateY(12px);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.modal-backdrop.open .modal-card{transform:scale(1) translateY(0)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-icon{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(145deg, rgba(118,80,239,.25), rgba(118,80,239,.08));
+  border:1px solid rgba(157,126,255,.3);
+  display:grid;place-items:center;color:#c8b8ff;font-size:20px;
+}
+.modal-close{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.04);
+  color:#b6b0c4;cursor:pointer;display:grid;place-items:center;
+  transition:all .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.1);color:#fff}
+.modal-title{margin:0 0 10px;font-size:18px;font-weight:800;color:#fff;line-height:1.5}
+.modal-desc{margin:0 0 18px;font-size:13.5px;line-height:1.9;color:#c7c2d4}
+.modal-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.modal-tag{
+  padding:5px 12px;border-radius:20px;
+  background:rgba(118,80,239,.12);
+  border:1px solid rgba(157,126,255,.22);
+  color:#d0c4ff;font:700 11px 'DM Sans',sans-serif;
+}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div id="intro-screen" aria-hidden="true">
+  <div class="intro-center">
+    <div class="intro-mark">A.</div>
+    <div class="intro-title">عمرو زيتوني</div>
+    <div class="intro-line"></div>
+  </div>
+</div>
+
+<main class="page">
+  <div class="top-bar">
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      <span data-ar="متاح للمشاريع" data-en="Available for work">متاح للمشاريع</span>
+    </div>
+    <button class="lang" id="lang-toggle" type="button">
+      <i class="fa-solid fa-globe"></i>
+      <span id="lang-label">English</span>
+    </button>
+  </div>
+
+  <header class="intro">
+    <h1 class="name" id="name">عمرو<br>زيتوني</h1>
+    <p class="bio" id="bio">صانع تجارب رقمية حديثة، يجمع بين التصميم النظيف، الحركة السينمائية، وبناء هوية بصرية تترك أثراً طويل المدى.</p>
+  </header>
+
+  <div class="portrait-wrap">
+    <div class="portrait-inner">
+      <img class="portrait" src="profile.jpg" alt="الصورة الشخصية لعمرو زيتوني">
+    </div>
+  </div>
+
+  <section aria-label="التواصل">
+    <div class="section-label" data-ar="للتواصل" data-en="CONTACT">للتواصل</div>
+    <div class="buttons">
+      <a class="action primary" href="https://wa.me/963930534650" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span data-ar="واتساب" data-en="WhatsApp">واتساب</span>
+      </a>
+      <a class="action" href="mailto:amrezeitony@gmail.com">
+        <i class="fa-regular fa-envelope"></i>
+        <span>amrezeitony@gmail.com</span>
+        <button type="button" class="copy-pill" id="copy-email" aria-label="نسخ البريد الإلكتروني" title="نسخ البريد">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </a>
+      <button type="button" class="action" id="save-vcard">
+        <i class="fa-regular fa-address-card"></i>
+        <span data-ar="حفظ جهة الاتصال" data-en="Save Contact">حفظ جهة الاتصال</span>
+      </button>
+      <a class="action" href="https://github.com/amre-dev" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-github"></i>
+        <span data-ar="GitHub" data-en="GitHub">GitHub</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-label="تابعني">
+    <div class="section-label" data-ar="تابعني على" data-en="FOLLOW ME">تابعني على</div>
+    <div class="buttons social">
+      <a class="action" href="https://instagram.com/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-instagram"></i>
+        <span data-ar="إنستغرام" data-en="Instagram">إنستغرام</span>
+      </a>
+      <a class="action" href="https://facebook.com/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-facebook-f"></i>
+        <span data-ar="فيسبوك" data-en="Facebook">فيسبوك</span>
+      </a>
+      <a class="action" href="https://snapchat.com/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-snapchat"></i>
+        <span data-ar="سناب شات" data-en="Snapchat">سناب شات</span>
+      </a>
+      <a class="action" href="https://youtube.com/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-youtube"></i>
+        <span data-ar="يوتيوب" data-en="YouTube">يوتيوب</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-label="أحدث الأعمال">
+    <div class="section-label" data-ar="أحدث الأعمال" data-en="LATEST WORK">أحدث الأعمال</div>
+    <div class="work-list">
+      <a class="work-card" href="https://github.com/amre-dev" data-project="store">
+        <div class="work-icon"><i class="fa-solid fa-store"></i></div>
+        <div class="work-info">
+          <h3 data-ar="متجر إلكتروني مع واجهة تحكم احترافية" data-en="Digital store with a custom dashboard">متجر إلكتروني مع واجهة تحكم احترافية</h3>
+          <span data-ar="معاينة التفاصيل" data-en="Preview details">معاينة التفاصيل</span>
+        </div>
+        <i class="fa-solid fa-arrow-right work-arrow"></i>
+      </a>
+
+      <a class="work-card" href="https://github.com/amre-dev" data-project="inventory">
+        <div class="work-icon"><i class="fa-solid fa-box"></i></div>
+        <div class="work-info">
+          <h3 data-ar="نظام إدارة مخزون متكامل" data-en="Integrated inventory management system">نظام إدارة مخزون متكامل</h3>
+          <span data-ar="معاينة التفاصيل" data-en="Preview details">معاينة التفاصيل</span>
+        </div>
+        <i class="fa-solid fa-arrow-right work-arrow"></i>
+      </a>
+
+      <a class="work-card" href="https://github.com/amre-dev" data-project="chat">
+        <div class="work-icon"><i class="fa-solid fa-comments"></i></div>
+        <div class="work-info">
+          <h3 data-ar="تطبيق محادثة بسيط" data-en="Simple chat application">تطبيق محادثة بسيط</h3>
+          <span data-ar="معاينة التفاصيل" data-en="Preview details">معاينة التفاصيل</span>
+        </div>
+        <i class="fa-solid fa-arrow-right work-arrow"></i>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> <strong id="footer-name">عمرو زيتوني</strong>، <span data-ar="جميع الحقوق محفوظة." data-en="All rights reserved.">جميع الحقوق محفوظة.</span>
+  </footer>
+</main>
+
+<!-- إشعار تفاعلي -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toast-text">تم النسخ بنجاح</span>
+</div>
+
+<!-- نافذة معاينة المشروع -->
+<div class="modal-backdrop" id="project-modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div class="modal-icon" id="modal-icon"><i class="fa-solid fa-store"></i></div>
+      <button type="button" class="modal-close" id="modal-close" aria-label="إغلاق">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <h3 class="modal-title" id="modal-title"></h3>
+    <p class="modal-desc" id="modal-desc"></p>
+    <div class="modal-tags" id="modal-tags"></div>
+    <a class="action primary" id="modal-link" href="https://github.com/amre-dev" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-github"></i>
+      <span data-ar="عرض الكود على GitHub" data-en="View on GitHub">عرض الكود على GitHub</span>
+    </a>
+  </div>
+</div>
+
+<script>
+const DATA={
+  name:{ar:'عمرو<br>زيتوني',en:'Amr<br>Zeitony'},
+  footer:{ar:'عمرو زيتوني',en:'Amr Zeitony'},
+  bio:{
+    ar:'صانع تجارب رقمية حديثة، يجمع بين التصميم النظيف، الحركة السينمائية، وبناء هوية بصرية تترك أثراً طويل المدى.',
+    en:'A creator of modern digital experiences, combining clean design, cinematic motion, and visual identity with a lasting impression.'
+  },
+  projects:{
+    store:{
+      icon:'fa-solid fa-store',
+      title:{ar:'متجر إلكتروني مع واجهة تحكم احترافية',en:'Digital store with a custom dashboard'},
+      desc:{
+        ar:'منصة تجارة إلكترونية متكاملة بتصميم عصري سريع الاستجابة، مزودة بلوحة تحكم لإدارة المنتجات والطلبات وتحليل المبيعات بسلاسة تامة.',
+        en:'A modern, responsive e-commerce platform equipped with an intuitive admin dashboard for managing products, orders, and sales analytics.'
+      },
+      tags:['HTML5','CSS3','JavaScript','Dashboard UI'],
+      url:'https://github.com/amre-dev'
+    },
+    inventory:{
+      icon:'fa-solid fa-box',
+      title:{ar:'نظام إدارة مخزون متكامل',en:'Integrated inventory management system'},
+      desc:{
+        ar:'نظام ذكي لتتبع حركة المخزون، تنبيهات انخفاض الكميات، وإصدار التقارير الدورية بدقة عالية وواجهة مستخدم بسيطة وواضحة.',
+        en:'A smart system for tracking stock movements, low-inventory alerts, and generating accurate periodic reports with a clean interface.'
+      },
+      tags:['Web App','Inventory','Analytics','Clean UI'],
+      url:'https://github.com/amre-dev'
+    },
+    chat:{
+      icon:'fa-solid fa-comments',
+      title:{ar:'تطبيق محادثة بسيط',en:'Simple chat application'},
+      desc:{
+        ar:'تطبيق مراسلة فورية خفيف وسريع يركز على تجربة المستخدم السلسة والتصميم الهادئ مع دعم التفاعل اللحظي.',
+        en:'A lightweight, fast instant messaging application focused on smooth user experience, calm aesthetics, and real-time interaction.'
+      },
+      tags:['Real-time','JavaScript','UI/UX','Responsive'],
+      url:'https://github.com/amre-dev'
+    }
+  }
+};
+
+let language='ar';
+document.getElementById('lang-toggle').addEventListener('click',()=>{
+  language=language==='ar'?'en':'ar';
+  const isAr=language==='ar';
+  const root=document.getElementById('html-root');
+  root.lang=language;root.dir=isAr?'rtl':'ltr';
+  document.getElementById('lang-label').textContent=isAr?'English':'العربية';
+  document.getElementById('name').innerHTML=DATA.name[language];
+  document.getElementById('footer-name').textContent=DATA.footer[language];
+  document.getElementById('bio').textContent=DATA.bio[language];
+  document.querySelectorAll('[data-ar]').forEach(el=>{el.textContent=isAr?el.dataset.ar:el.dataset.en;});
+  document.title=isAr?'عمرو زيتوني | Portfolio':'Amr Zeitony | Portfolio';
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+
+window.addEventListener('load',()=>{
+  const intro=document.getElementById('intro-screen');
+  const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?150:1450;
+  setTimeout(()=>intro.classList.add('hide'),delay);
+});
+
+// إظهار الإشعار التفاعلي (Toast)
+let toastTimer=0;
+const showToast=(msgAr,msgEn)=>{
+  const toast=document.getElementById('toast');
+  document.getElementById('toast-text').textContent=language==='ar'?msgAr:msgEn;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);
+};
+
+// نسخ البريد الإلكتروني بضغطة واحدة
+document.getElementById('copy-email').addEventListener('click',(e)=>{
+  e.preventDefault();
+  e.stopPropagation();
+  navigator.clipboard?.writeText('amrezeitony@gmail.com');
+  showToast('تم نسخ البريد الإلكتروني بنجاح','Email copied to clipboard');
+});
+
+// تحميل بطاقة جهة الاتصال (vCard)
+document.getElementById('save-vcard').addEventListener('click',()=>{
+  const vcard=[
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Zeitony;Amr;;;',
+    'FN:Amr Zeitony | عمرو زيتوني',
+    'TEL;TYPE=CELL,VOICE:+963930534650',
+    'EMAIL;TYPE=PREF,INTERNET:amrezeitony@gmail.com',
+    'URL:https://github.com/amre-dev',
+    'END:VCARD'
+  ].join('\n');
+  const blob=new Blob([vcard],{type:'text/vcard;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='Amr_Zeitony.vcf';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('تم تحميل بطاقة جهة الاتصال','Contact card downloaded');
+});
+
+// نافذة معاينة المشاريع
+const modal=document.getElementById('project-modal');
+document.querySelectorAll('.work-card[data-project]').forEach(card=>{
+  card.addEventListener('click',(e)=>{
+    e.preventDefault();
+    const proj=DATA.projects[card.dataset.project];
+    if(!proj)return;
+    document.getElementById('modal-icon').innerHTML=`<i class="${proj.icon}"></i>`;
+    document.getElementById('modal-title').textContent=proj.title[language];
+    document.getElementById('modal-desc').textContent=proj.desc[language];
+    document.getElementById('modal-link').href=proj.url;
+    document.getElementById('modal-tags').innerHTML=proj.tags.map(t=>`<span class="modal-tag">${t}</span>`).join('');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+  });
+});
+const closeModal=()=>{
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+};
+document.getElementById('modal-close').addEventListener('click',closeModal);
+modal.addEventListener('click',(e)=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+
+// إضاءة تتبع المؤشر فوق الأزرار والبطاقات
+document.querySelectorAll('.action, .work-card').forEach(el=>{
+  el.addEventListener('pointermove',(e)=>{
+    const r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',`${e.clientX-r.left}px`);
+    el.style.setProperty('--my',`${e.clientY-r.top}px`);
+  });
+});
+
+// جزيئات الخلفية الخفيفة
+(()=>{
+  const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+  let w=0,h=0,dots=[],raf=0;
+  const resize=()=>{
+    const dpr=Math.min(devicePixelRatio||1,1.5);
+    w=innerWidth;h=innerHeight;
+    canvas.width=w*dpr;canvas.height=h*dpr;
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    dots=Array.from({length:Math.min(38,Math.floor(w/11))},()=>({
+      x:Math.random()*w,
+      y:Math.random()*h,
+      r:Math.random()*1.4+.35,
+      v:Math.random()*.12+.025,
+      a:Math.random()*.28+.06
+    }));
+  };
+  const draw=()=>{
+    ctx.clearRect(0,0,w,h);
+    for(const p of dots){
+      p.y-=p.v;
+      if(p.y<-3){p.y=h+3;p.x=Math.random()*w;}
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(167,138,255,${p.a})`;
+      ctx.fill();
+    }
+    if(!document.hidden)raf=requestAnimationFrame(draw);
+  };
+  resize();draw();
+  addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)draw();});
+})();
+</script>
+</body>
+</html>
